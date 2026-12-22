@@ -1,0 +1,6 @@
+// Local assets only. GitHub Pages supports caching after the first successful visit.
+const CACHE='maeumstar-v1-20261222';
+const FILES=['./','./index.html','./style.css','./manifest.webmanifest','./assets/favicon.svg','./src/app.js','./src/world.js','./src/content.js','./src/progress.js','./vendor/three.module.min.js','./vendor/three.core.min.js'];
+self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES))));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('maeumstar-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==self.location.origin)return;const url=new URL(e.request.url),scope=new URL(self.registration.scope);if(!url.pathname.startsWith(scope.pathname))return;e.respondWith(fetch(e.request).then(r=>{if(r.ok&&r.type!=='opaque'){let cp=r.clone();caches.open(CACHE).then(c=>c.put(e.request,cp));}return r;}).catch(async()=>{let r=await caches.match(e.request,{ignoreSearch:true});return r|| (e.request.mode==='navigate'?await caches.match('./index.html'):Response.error());}));});

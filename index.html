@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#173a56">
+<title>마음별 탐험대 · 다섯 섬의 우정</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="manifest" href="manifest.webmanifest">
+</head>
+<body>
+<main id="app" class="app map-mode">
+ <div id="stage" class="stage"><canvas id="worldCanvas" aria-label="마음별 탐험대 3D 세계"></canvas><div id="labels" class="labels"></div>
+  <div class="fallback-note">이 기기의 3D 기능이 꺼져 있어요. 아래 버튼으로 같은 이야기와 게임을 진행할 수 있어요.</div>
+ </div>
+ <header class="topbar">
+  <button id="mapBtn" class="logo" title="세계 지도"><span class="brand-mark">✦</span><span><strong>마음별 탐험대</strong><small>FIVE ISLANDS</small></span></button>
+  <div class="global-progress"><span class="small-label">나의 탐험</span><div id="globalDots" class="global-dots"></div><b id="globalCount">0 / 5</b></div>
+  <div class="header-controls"><button id="soundBtn" class="icon-btn" aria-label="소리 켜기" title="소리">🔇</button><button id="helpBtn" class="icon-btn" aria-label="도움말" title="도움말">?</button><button id="teacherBtn" class="small-btn teacher">선생님</button><button id="settingsBtn" class="icon-btn" aria-label="설정" title="설정">⚙</button></div>
+ </header>
+ <section id="mapHero" class="map-hero">
+  <div class="eyebrow"><span class="live-dot"></span> 다섯 섬을 잇는 모험</div>
+  <h1>작은 선택으로<br><span>마음별을 밝혀요!</span></h1>
+  <p>친구의 마음도 생각하며 다섯 섬의 빛을 찾아요.<br>한 섬씩 탐험하고, 언제든 이어서 할 수 있어요!</p>
+  <div class="hero-actions"><button id="startBtn" class="primary-btn">첫 탐험 출발! <span>➜</span></button><button id="guideBtn" class="secondary-btn">조작 방법</button></div>
+ </section>
+ <section id="mapDock" class="map-dock" aria-label="다섯 섬 선택"><div class="dock-heading"><strong>🗺️ 어디로 떠날까요?</strong><span>원하는 섬부터 시작해도 좋아요</span></div><div id="islandCards" class="island-cards"></div><button id="finalBtn" class="final-btn">✨ 마음별 등대 <small>5개 섬을 밝혀요</small></button></section>
+ <aside id="islandHud" class="island-hud" hidden>
+  <div class="island-chip" id="islandChip"></div><h2 id="islandTitle"></h2><p id="islandIntro"></p>
+  <div class="island-progress"><span>이야기 <b id="questProgress">0/5</b></span><span>빛 조각 <b id="tokenProgress">0/3</b></span><span id="gameProgress">미니게임 🔒</span></div>
+  <button id="nextBtn" class="primary-btn compact">다음 장소로 ➜</button><button id="journalBtn" class="secondary-btn compact">📖 탐험 기록</button>
+  <div id="questList" class="quest-list"></div>
+ </aside>
+ <aside id="arcadeHud" class="arcade-hud" hidden><span class="eyebrow">✦ 특별 3D 액션 미션</span><h2 id="arcadeTitle"></h2><p id="arcadeInstruction"></p><div class="arcade-meter"><b id="arcadeCount">0 / 4</b><div><i id="arcadeFill"></i></div></div><button id="arcadeGuide" class="primary-btn compact">다음 목표로 길 안내 ➜</button><button id="arcadeBack" class="secondary-btn compact">섬으로 돌아가기</button></aside>
+ <div id="miniMap" class="mini-map" hidden><div>🧭 현재 위치</div><canvas id="miniMapCanvas" width="150" height="150" aria-label="현재 위치 지도"></canvas></div>
+ <div id="movementTip" class="movement-tip" hidden>빛나는 표지를 눌러 이동해요.</div>
+ <div id="toast" class="toast" role="status" aria-live="polite"></div>
+ <section id="casePanel" class="case-panel" hidden aria-label="이야기 선택 화면">
+  <div class="case-header"><div><small id="caseEyebrow">마음 탐험</small><h2 id="caseTitle"></h2></div><button id="caseClose" class="icon-btn close" aria-label="탐험으로 돌아가기">✕</button></div>
+  <div id="caseContent" class="case-content"></div>
+  <div id="caseFooter" class="case-footer"></div>
+ </section>
+ <div id="controls" class="controls" hidden>
+  <div id="joystick" class="joystick" aria-label="이동 조이스틱"><span class="joy-arrow up">▲</span><span class="joy-arrow left">◀</span><span class="joy-arrow right">▶</span><span class="joy-arrow down">▼</span><span id="joyKnob" class="joy-knob"></span></div>
+  <div class="control-actions"><button id="jumpBtn" class="round-btn jump-btn" aria-label="점프" title="점프">↑<small>점프</small></button><button id="rotateBtn" class="round-btn" aria-label="시점 바꾸기">↻</button><button id="actionBtn" class="action-btn"><span>✦</span> 이야기</button></div>
+ </div>
+ <div id="modal" class="modal" hidden><section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button id="modalClose" class="icon-btn modal-close" aria-label="닫기">✕</button><div id="modalContent"></div></section></div>
+ <div id="confetti" class="confetti" aria-hidden="true"></div>
+</main>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
